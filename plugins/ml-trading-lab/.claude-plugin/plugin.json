@@ -1,0 +1,31 @@
+{
+  "name": "ml-trading-lab",
+  "displayName": "ML Trading Lab",
+  "version": "1.0.0",
+  "description": "Claude Code skills for financial machine learning without self-deception: triple-barrier and meta-labeling with uniqueness weights, purged k-fold with embargo, walk-forward and CPCV, point-in-time and stationary features (fractional differencing), trading-relevant evaluation with deflated Sharpe and PBO, calibrated bet sizing and fractional Kelly, and research-to-production parity.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-ml-trading-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-ml-trading-skills",
+  "license": "MIT",
+  "keywords": [
+    "machine-learning",
+    "financial-machine-learning",
+    "quant",
+    "quantitative-finance",
+    "triple-barrier",
+    "meta-labeling",
+    "purged-cross-validation",
+    "walk-forward",
+    "data-leakage",
+    "feature-engineering",
+    "kelly-criterion",
+    "backtesting",
+    "scikit-learn",
+    "algo-trading",
+    "claude-code-skills"
+  ]
+}

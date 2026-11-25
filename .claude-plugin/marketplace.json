@@ -1,0 +1,26 @@
+{
+  "name": "claude-ml-trading-skills",
+  "description": "Free Claude Code skills for machine learning in trading done right: triple-barrier labels, purged cross-validation, leakage-free features, honest evaluation, bet sizing and deployment.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "ml-trading-lab",
+      "source": "./plugins/ml-trading-lab",
+      "description": "6 skills: labeling, purged-cv, features-no-leakage, model-evaluation, bet-sizing and ml-deployment, with a tested triple-barrier labeller and a purged k-fold / walk-forward splitter.",
+      "category": "data",
+      "tags": [
+        "machine-learning",
+        "quant",
+        "backtesting",
+        "cross-validation",
+        "triple-barrier",
+        "trading",
+        "scikit-learn",
+        "data-leakage"
+      ]
+    }
+  ]
+}
