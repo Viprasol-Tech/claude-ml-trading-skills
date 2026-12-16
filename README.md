@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude ML Trading Skills: Claude Code skills for machine learning in trading without leakage or self-deception." width="100%">
 
-### Claude Code skills for machine learning in trading, done right
+# Claude Machine Learning Trading Skills: No Data Leakage
+
+Claude Code skills for machine learning in trading, done right.
 
 **Triple-barrier labels · purged cross-validation · leakage-free features · honest evaluation · bet sizing · research-to-live parity**<br>
 Why your model scores 70% in cross-validation and loses money live, and how to stop it.
@@ -13,7 +15,7 @@ Why your model scores 70% in cross-validation and loses money live, and how to s
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-ml-trading-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-ml-trading-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -63,7 +65,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`)
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-ml-trading-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`)
 
 ```bash
 git clone https://github.com/Viprasol-Tech/claude-ml-trading-skills
@@ -99,6 +109,30 @@ fold 3: test 572-857 (286), train 1111, purged/embargoed 33, leaks 0  (plain KFo
 
 With shuffled KFold on the same labels, 286 of 286 test samples share bars
 with a training sample: the leak is everywhere, not just at fold edges.
+
+## ❓ Questions people ask
+
+### Why does KFold cross-validation give inflated scores on stock price data?
+
+Shuffled KFold puts near-copies of test samples in training, so scores look far better than any live result. Financial samples are not independent: a label built from the next 20 bars overlaps the labels around it. Purge training samples whose `[t0, t1]` overlaps the test fold, then add an embargo, for example 1% of samples.
+[More on this](plugins/ml-trading-lab/skills/purged-cv/SKILL.md)
+
+### Does CalibratedClassifierCV still support cv="prefit" in scikit-learn?
+
+As of November 2026, current scikit-learn no longer documents `cv="prefit"`. Instead, calibrate an already-fitted model wrapped in `FrozenEstimator` on a later, disjoint period. With an integer or default `cv`, CalibratedClassifierCV uses `StratifiedKFold`, so pass your purged splits for financial data.
+[More on this](plugins/ml-trading-lab/skills/purged-cv/SKILL.md)
+
+### Is mlfinlab still open source, and what replaces it for purged CV?
+
+No. As of November 2026, mlfinlab from Hudson & Thames is commercial and closed-source, and older tutorials that `pip install mlfinlab` refer to the former open version. For purged cross-validation, `purgedcv` (MIT) offers `PurgedKFold` and `CombinatorialPurgedCV`, and `skfolio` has `CombinatorialPurgedCV` with `purged_size` and `embargo_size`.
+[More on this](plugins/ml-trading-lab/skills/purged-cv/SKILL.md)
+
+### How do I turn the Kelly fraction into a position size for a trading model?
+
+The Kelly fraction is the share of capital to lose if the stop is hit, not the position size. With a 2% stop, `f* = 0.1` means a position of 5x capital. Convert with `position = f* x capital / stop distance`, then apply leverage and risk caps. Use a fraction such as 1/4 to 1/2 Kelly, which is common practice.
+[More on this](plugins/ml-trading-lab/skills/bet-sizing/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
